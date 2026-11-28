@@ -1,4 +1,6 @@
 import express from 'express';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import passport from 'passport';
@@ -8,6 +10,8 @@ import { errorHandler } from './middleware/error.middleware.js';
 
 
 const app = express()
+const moduleDir = path.dirname(fileURLToPath(import.meta.url))
+const publicDir = path.resolve(moduleDir, '../public')
 app.use(express.json())
 app.use(cookieParser())
 app.use(cors({
@@ -15,7 +19,7 @@ app.use(cors({
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH"]
 }))
-app.use(express.static('./public'))
+app.use(express.static(publicDir))
 app.use(passport.initialize())
 
 app.use(routes)

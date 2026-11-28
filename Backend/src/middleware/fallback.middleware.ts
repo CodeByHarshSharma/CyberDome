@@ -1,7 +1,9 @@
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { Request, Response, NextFunction } from 'express';
 
-const indexHtml = path.resolve('public', 'index.html')
+const moduleDir = path.dirname(fileURLToPath(import.meta.url))
+const indexHtml = path.resolve(moduleDir, '../../public', 'index.html')
 
 export function Fallback(req: Request, res: Response, next: NextFunction) {
     const isApi = req.path.startsWith('/api') || req.path === '/invoke' || req.path === '/health'
