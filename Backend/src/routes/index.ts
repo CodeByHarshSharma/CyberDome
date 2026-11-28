@@ -10,6 +10,12 @@ const router = Router()
 router.get('/health', (_req, res) => {
     res.status(200).json({ status: 'ok' })
 })
+router.get('/', (_req, res) => {
+    res.status(200).json({
+        success: true,
+        message: 'CyberDome API is running'
+    })
+})
 
 router.use('/api', checkDb)
 router.use('/api/auth', authRouter)
