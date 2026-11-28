@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import useGraph from '../services/graph.service.js';
-import { success } from "zod";
+import { saveChat } from "../services/chat.service.js";
+
 
 export async function runArena(req: Request, res: Response) {
     const input = req.body?.input
@@ -12,13 +13,28 @@ export async function runArena(req: Request, res: Response) {
         })
     }
 
+    const prompt = input.trim()
+
     try{
-        const result = await useGraph(input.trim())
+        const { solution_1_failed, solution_2_failed, ...result } = await useGraph(prompt)
+
+        let chat = null
+        const userId = res.locals.userId
+
+        if(typeof userId === 'string' && !solution_1_failed && !solution_2_failed) {
+            try{
+                chat = await saveChat(userId, prompt, result)
+            }
+            catch(error) {
+                console.error("Saving chat failed:", error)
+            }
+        }
 
         res.status(200).json({
             message: "Graph executed successfully",
             success: true,
-            result
+            result,
+            chat
         })
     }
     catch(error) {

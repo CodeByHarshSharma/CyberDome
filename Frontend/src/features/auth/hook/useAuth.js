@@ -12,7 +12,7 @@ export const useAuth = () => {
 
     async function handleLogin({ email, password }) {
         const data = await login({ email, password })
-        dispatch(setUser(user.data))
+        dispatch(setUser(data.user))
     }
 
     async function handleLogout(){
@@ -27,13 +27,13 @@ export const useAuth = () => {
     async function handleGetMe(){
         try{
             const data = await getMe()
-            dispatch(setUser(user.data))
+            dispatch(setUser(data.user))
         }
         catch{
             dispatch(setUser(null))
         }
         finally{
-            dispatch(setInitialized(null))
+            dispatch(setInitialized(true))
         }
     }
 

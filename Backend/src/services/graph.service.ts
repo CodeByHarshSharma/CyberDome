@@ -137,6 +137,8 @@ export default async function (problem: string) {
     return {
         solution_1: result.solution_1,
         solution_2: result.solution_2,
+        solution_1_failed: result.solution_1_failed,
+        solution_2_failed: result.solution_2_failed,
         judge_recommendation: result.judge,
     };
 }

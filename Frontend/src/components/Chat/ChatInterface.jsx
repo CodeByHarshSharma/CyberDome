@@ -1,19 +1,31 @@
 import { useState, useRef, useEffect } from 'react';
 import axios from 'axios';
-import UserMessage from '../User/UserMessage';
-import ArenaResponse from '../Response/ArenaResponse';
+import { useChat } from '../../features/chat/hook/useChat.js';
+import UserMessage from '../User/UserMessage.jsx';
+import ArenaResponse from '../Response/ArenaResponse.jsx';
 import './ChatInterface.css';
 
 
 
+
 const api = axios.create({
-    baseURL: import.meta.env.DEV ? "http://localhost:3000" : "",
+    baseURL: "",
     withCredentials: true,
     timeout: 180000
 })
 
-export default function ChatInterface() {
-    const [messages, setMessages] = useState([]);
+const chatToMessage = (chat) => ({
+    id: chat.id,
+    problem: chat.prompt,
+    status: 'done',
+    ...chat.result,
+});
+
+export default function ChatInterface({ initialChat = null }) {
+    const { handleChatComplete } = useChat();
+    const [messages, setMessages] = useState(() =>
+        initialChat ? [chatToMessage(initialChat)] : []
+    );
     const [inputValue, setInputValue] = useState('');
     const [isLoading, setIsLoading] = useState(false)
 
@@ -44,6 +56,7 @@ export default function ChatInterface() {
         try {
             const { data } = await api.post('/invoke', { input: problem });
             updateMessage(id, { ...data.result, status: 'done' });
+            handleChatComplete({ chat: data.chat });
         } catch (err) {
             const error =
                 err.response?.data?.message ||
