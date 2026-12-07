@@ -103,7 +103,7 @@ export async function login(req: Request, res: Response) {
     setAuthCookie(res, user)
 
     res.status(200).json({
-        message: "User Signed IN successfully",
+        message: "User Signed in successfully",
         user: guestUser(user)
     })
 
