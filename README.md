@@ -2,7 +2,7 @@
  
 Two AI models walk into an arena, both answer your coding question, and a third model judges who did it better. No refs were bribed.
  
-**Live demo:** https://your-production-domain.vercel.app    
+**Live demo:** https://cyber-dome.vercel.app/    
 **Repo:** https://github.com/CodeByHarshSharma/CyberDome
  
 <!-- Add a screenshot or a short GIF of a full round here. This is the single most useful thing in this README. -->
