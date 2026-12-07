@@ -15,24 +15,20 @@ export const useAuth = () => {
         dispatch(setUser(data.user))
     }
 
-    async function handleLogout(){
-        try{
-            await logout()
-        }
-        finally{
-            dispatch(setUser(null))
-        }
+    async function handleLogout() {
+        await logout()
+        dispatch(setUser(null))
     }
 
-    async function handleGetMe(){
-        try{
+    async function handleGetMe() {
+        try {
             const data = await getMe()
             dispatch(setUser(data.user))
         }
-        catch{
+        catch {
             dispatch(setUser(null))
         }
-        finally{
+        finally {
             dispatch(setInitialized(true))
         }
     }

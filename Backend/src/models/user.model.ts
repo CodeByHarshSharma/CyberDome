@@ -3,8 +3,8 @@ import bcrypt from 'bcryptjs';
 
 export interface IUser {
     email: string,
-    password: string,
-    fullName?: string,
+    password?: string,
+    fullName: string,
     googleId?: string
 }
 
@@ -20,7 +20,8 @@ const userSchema = new Schema<IUser, UserModel, IUserMethods>({
         type: String,
         required: true,
         unique: true,
-        trim: true
+        trim: true,
+        lowercase: true
     },
     password: {
         type: String,
@@ -33,7 +34,7 @@ const userSchema = new Schema<IUser, UserModel, IUserMethods>({
     },
     googleId: {
         type: String,
-        index: true,
+        unique: true,
         sparse: true
     }
 }, { timestamps: true })

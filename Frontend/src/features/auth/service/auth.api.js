@@ -24,7 +24,7 @@ export async function login({ email, password }) {
 }
 
 export async function logout() {
-    const response = await authApiInstance.post("/api/auth/logput")
+    const response = await authApiInstance.post("/api/auth/logout")
     return response.data
 }
 
