@@ -58,12 +58,16 @@ export default function ChatInterface({ initialChat = null }) {
             updateMessage(id, { ...data.result, status: 'done' });
             handleChatComplete({ chat: data.chat });
         } catch (err) {
+            const isRateLimited = err.response?.status === 429;
             const error =
                 err.response?.data?.message ||
-                (err.code === 'ECONNABORTED'
+                (isRateLimited
+                    ? 'Too many arena requests. Please wait a few minutes before trying again.'
+                    : err.code === 'ECONNABORTED'
                     ? 'The request timed out. Please try again.'
                     : 'Something went wrong. Please try again.');
             updateMessage(id, { status: 'error', error });
+            if (isRateLimited) setInputValue(problem);
         } finally {
             setIsLoading(false);
         }

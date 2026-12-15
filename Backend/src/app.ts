@@ -10,6 +10,9 @@ import { errorHandler } from './middleware/error.middleware.js';
 
 
 const app = express()
+// Vercel supplies the client IP through its trusted proxy.
+if (process.env.VERCEL) app.set('trust proxy', 1)
+
 const moduleDir = path.dirname(fileURLToPath(import.meta.url))
 const publicDir = path.resolve(moduleDir, '../public')
 app.use(express.json())

@@ -58,6 +58,7 @@ MongoDB Atlas
 Design notes:
  
 - `/invoke` and `/health` skip the database middleware, so a Mongo outage cannot take the arena down for guests.
+- `POST /invoke` allows 5 requests per IP every 15 minutes using `express-rate-limit`'s in-memory store (no Redis). Guests and signed-in users on the same IP share the limit; failed requests count too. Adjust `limit` and `windowMs` in `Backend/src/middleware/rateLimit.middleware.ts`.
 - Google accounts link to an existing email account only when Google reports the email as verified.
  
  
