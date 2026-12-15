@@ -5,7 +5,7 @@ import { isValidObjectId } from 'mongoose';
 const notFound = (res: Response) =>
     res.status(404).json({
         success: false,
-        messsage: "Chat not found"
+        message: "Chat not found"
     })
 
 export async function listChat(_req: Request, res: Response) {
@@ -51,7 +51,7 @@ export async function getChat(req: Request, res: Response){
             createdAt: chat.createdAt,
             result: {
                 solution_1: chat.solution_1,
-                solution: chat.solution_2,
+                solution_2: chat.solution_2,
                 judge_recommendation: chat.judge
             }
         }

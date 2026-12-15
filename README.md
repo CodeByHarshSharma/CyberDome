@@ -32,7 +32,7 @@ Guests can run the arena without an account. History needs a login.
 | Frontend | React, Vite, React Router, Redux Toolkit, Axios, react-markdown, highlight.js, CSS |
 | Backend | Node.js, Express, TypeScript (run with tsx) |
 | AI orchestration | LangChain, LangGraph |
-| Models | Gemini and Cohere as solvers, Ollama cloud model as judge |
+| Models | Gemini and Cohere as solvers, Grok cloud model as judge |
 | Database | MongoDB with Mongoose |
 | Auth | Passport (Google OAuth 2.0), JWT, bcryptjs, express-validator, cookie-parser |
 | Deployment | Vercel |
@@ -97,7 +97,7 @@ GOOGLE_CALLBACK_URL=http://localhost:5173/api/auth/google/callback
  
 GOOGLE_API_KEY=your_gemini_key
 COHERE_API_KEY=your_cohere_key
-OLLAMA_API_KEY=your_ollama_key
+GROK_API_KEY=your_grok_key
 ```
  
 Rename the model keys if your `config.ts` uses different names.
@@ -135,13 +135,6 @@ Open http://localhost:5173.
 
  
 
-## Roadmap
- 
-- AI generated chat titles instead of truncated prompts
-- Swap the judge for a free hosted model
-- Web search so solvers are not stuck at their training cutoff
-- Streaming responses
-- Shareable round links
 ## Author
  
 Harsh Sharma
